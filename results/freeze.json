@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "classes": [
+    "C_major",
+    "F_major",
+    "G_major",
+    "A_minor",
+    "D_minor",
+    "E_minor"
+  ],
+  "manifest_sha256": "ba4dae46ab6a8f2a10d83ac168572425a9180fd359ef15caef1e6ec2a81cf7e1",
+  "created_utc": "2026-12-02T19:04:00.743295+00:00",
+  "experiments": {
+    "baseline": {
+      "checkpoint": "../runs/baseline/best.pt",
+      "sha256": "b512c1af2b7d33d37710b80b5836b2025dd44a64b5c68de4ae05e7f9b472accb",
+      "config": {
+        "name": "baseline",
+        "model": "small_cnn",
+        "seed": 4580,
+        "image_size": 224,
+        "batch_size": 32,
+        "augmentation": true,
+        "rotation_degrees": 5.0,
+        "brightness_change": 0.2,
+        "epochs": 20,
+        "learning_rate": 0.01,
+        "momentum": 0.9,
+        "weight_decay": 0.0001,
+        "target_accepted_accuracy": 0.9,
+        "minimum_validation_coverage": 0.5,
+        "cpu_threads": 2
+      },
+      "val_accuracy": 0.4083333333333333,
+      "val_macro_f1": 0.4018855343624513,
+      "threshold": {
+        "threshold": 1.000001,
+        "coverage": 0.0,
+        "accuracy": null,
+        "status": "validation_target_not_met",
+        "target_accuracy": 0.9,
+        "min_coverage": 0.5,
+        "note": "This is a validation operating point, not a guarantee or probability calibration."
+      },
+      "best_epoch": 15
+    },
+    "main": {
+      "checkpoint": "../runs/main/best.pt",
+      "sha256": "0db0c6dca1357d10cb68d5361cfa805bd75977b2178b10ba3afe773c73357dcd",
+      "config": {
+        "name": "main",
+        "model": "resnet18",
+        "seed": 4580,
+        "image_size": 224,
+        "batch_size": 32,
+        "augmentation": true,
+        "rotation_degrees": 5.0,
+        "brightness_change": 0.2,
+        "head_epochs": 3,
+        "head_learning_rate": 0.01,
+        "finetune_epochs": 12,
+        "finetune_learning_rate": 0.001,
+        "freeze_batchnorm": true,
+        "momentum": 0.9,
+        "weight_decay": 0.0001,
+        "target_accepted_accuracy": 0.9,
+        "minimum_validation_coverage": 0.5,
+        "cpu_threads": 4
+      },
+      "val_accuracy": 0.7027777777777777,
+      "val_macro_f1": 0.7022576876422058,
+      "threshold": {
+        "threshold": 0.8232203722000122,
+        "coverage": 0.6666666666666666,
+        "accuracy": 0.9,
+        "status": "validation_target_met",
+        "target_accuracy": 0.9,
+        "min_coverage": 0.5,
+        "note": "This is a validation operating point, not a guarantee or probability calibration."
+      },
+      "best_epoch": 12
+    },
+    "no_augmentation": {
+      "checkpoint": "../runs/no_augmentation/best.pt",
+      "sha256": "b29adaeba9472ccff9bddc7d7a140098e095305a34d024e47ede259d2fd35b58",
+      "config": {
+        "name": "no_augmentation",
+        "model": "resnet18",
+        "seed": 4580,
+        "image_size": 224,
+        "batch_size": 32,
+        "augmentation": false,
+        "rotation_degrees": 5.0,
+        "brightness_change": 0.2,
+        "head_epochs": 3,
+        "head_learning_rate": 0.01,
+        "finetune_epochs": 12,
+        "finetune_learning_rate": 0.001,
+        "freeze_batchnorm": true,
+        "momentum": 0.9,
+        "weight_decay": 0.0001,
+        "target_accepted_accuracy": 0.9,
+        "minimum_validation_coverage": 0.5,
+        "cpu_threads": 4
+      },
+      "val_accuracy": 0.49722222222222223,
+      "val_macro_f1": 0.4881464302441243,
+      "threshold": {
+        "threshold": 1.000001,
+        "coverage": 0.0,
+        "accuracy": null,
+        "status": "validation_target_not_met",
+        "target_accuracy": 0.9,
+        "min_coverage": 0.5,
+        "note": "This is a validation operating point, not a guarantee or probability calibration."
+      },
+      "best_epoch": 15
+    }
+  },
+  "demo_model": "main",
+  "selection_rule": "validation macro F1, then validation accuracy; prefer main on a tie",
+  "synthetic_fixture": false,
+  "test_used_for_selection": false
+}

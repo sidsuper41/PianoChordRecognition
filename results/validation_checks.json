@@ -1,0 +1,582 @@
+{
+  "purpose": "Earlier validation-only checks; not final test results",
+  "test_used_for_selection": false,
+  "main": {
+    "config": {
+      "name": "main",
+      "model": "resnet18",
+      "seed": 4580,
+      "image_size": 224,
+      "batch_size": 32,
+      "augmentation": true,
+      "rotation_degrees": 5.0,
+      "brightness_change": 0.2,
+      "head_epochs": 3,
+      "head_learning_rate": 0.01,
+      "finetune_epochs": 12,
+      "finetune_learning_rate": 0.001,
+      "freeze_batchnorm": true,
+      "momentum": 0.9,
+      "weight_decay": 0.0001,
+      "target_accepted_accuracy": 0.9,
+      "minimum_validation_coverage": 0.5,
+      "cpu_threads": 4,
+      "pilot_only": true
+    },
+    "validation": {
+      "accuracy": 0.6194444444444445,
+      "macro_f1": 0.6307147138380903,
+      "confusion_matrix": [
+        [
+          40,
+          0,
+          0,
+          3,
+          0,
+          17
+        ],
+        [
+          0,
+          25,
+          0,
+          20,
+          0,
+          15
+        ],
+        [
+          0,
+          4,
+          25,
+          29,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          0,
+          59,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          8,
+          38,
+          14
+        ],
+        [
+          0,
+          4,
+          0,
+          20,
+          0,
+          36
+        ]
+      ],
+      "images": 360,
+      "per_class": {
+        "C_major": {
+          "precision": 1.0,
+          "recall": 0.6666666666666666,
+          "f1": 0.8,
+          "support": 60
+        },
+        "F_major": {
+          "precision": 0.7352941176470589,
+          "recall": 0.4166666666666667,
+          "f1": 0.5319148936170213,
+          "support": 60
+        },
+        "G_major": {
+          "precision": 1.0,
+          "recall": 0.4166666666666667,
+          "f1": 0.5882352941176471,
+          "support": 60
+        },
+        "A_minor": {
+          "precision": 0.4244604316546763,
+          "recall": 0.9833333333333333,
+          "f1": 0.592964824120603,
+          "support": 60
+        },
+        "D_minor": {
+          "precision": 0.9743589743589743,
+          "recall": 0.6333333333333333,
+          "f1": 0.7676767676767675,
+          "support": 60
+        },
+        "E_minor": {
+          "precision": 0.43373493975903615,
+          "recall": 0.6,
+          "f1": 0.5034965034965035,
+          "support": 60
+        }
+      },
+      "loss": 2.068818513552348,
+      "threshold": {
+        "threshold": 1.000001,
+        "coverage": 0.0,
+        "accuracy": null,
+        "status": "validation_target_not_met",
+        "target_accuracy": 0.9,
+        "min_coverage": 0.5,
+        "note": "This is a validation operating point, not a guarantee or probability calibration."
+      },
+      "best_epoch": 12
+    }
+  },
+  "main_rotation25": {
+    "config": {
+      "name": "main_rotation25",
+      "model": "resnet18",
+      "seed": 4580,
+      "image_size": 224,
+      "batch_size": 32,
+      "augmentation": true,
+      "rotation_degrees": 25.0,
+      "brightness_change": 0.2,
+      "head_epochs": 3,
+      "head_learning_rate": 0.01,
+      "finetune_epochs": 12,
+      "finetune_learning_rate": 0.001,
+      "freeze_batchnorm": true,
+      "momentum": 0.9,
+      "weight_decay": 0.0001,
+      "target_accepted_accuracy": 0.9,
+      "minimum_validation_coverage": 0.5,
+      "cpu_threads": 4,
+      "pilot_only": true
+    },
+    "validation": {
+      "accuracy": 0.5555555555555556,
+      "macro_f1": 0.5603028423400355,
+      "confusion_matrix": [
+        [
+          40,
+          0,
+          0,
+          0,
+          0,
+          20
+        ],
+        [
+          0,
+          20,
+          15,
+          5,
+          0,
+          20
+        ],
+        [
+          0,
+          1,
+          22,
+          20,
+          0,
+          17
+        ],
+        [
+          0,
+          0,
+          0,
+          60,
+          0,
+          0
+        ],
+        [
+          0,
+          9,
+          1,
+          0,
+          22,
+          28
+        ],
+        [
+          0,
+          3,
+          21,
+          0,
+          0,
+          36
+        ]
+      ],
+      "images": 360,
+      "per_class": {
+        "C_major": {
+          "precision": 1.0,
+          "recall": 0.6666666666666666,
+          "f1": 0.8,
+          "support": 60
+        },
+        "F_major": {
+          "precision": 0.6060606060606061,
+          "recall": 0.3333333333333333,
+          "f1": 0.4301075268817204,
+          "support": 60
+        },
+        "G_major": {
+          "precision": 0.3728813559322034,
+          "recall": 0.36666666666666664,
+          "f1": 0.3697478991596639,
+          "support": 60
+        },
+        "A_minor": {
+          "precision": 0.7058823529411765,
+          "recall": 1.0,
+          "f1": 0.8275862068965517,
+          "support": 60
+        },
+        "D_minor": {
+          "precision": 1.0,
+          "recall": 0.36666666666666664,
+          "f1": 0.5365853658536585,
+          "support": 60
+        },
+        "E_minor": {
+          "precision": 0.2975206611570248,
+          "recall": 0.6,
+          "f1": 0.39779005524861877,
+          "support": 60
+        }
+      },
+      "loss": 1.894728566126691,
+      "threshold": {
+        "threshold": 1.000001,
+        "coverage": 0.0,
+        "accuracy": null,
+        "status": "validation_target_not_met",
+        "target_accuracy": 0.9,
+        "min_coverage": 0.5,
+        "note": "This is a validation operating point, not a guarantee or probability calibration."
+      },
+      "best_epoch": 8
+    }
+  },
+  "roi_calibration_comparison": {
+    "purpose": "validation-only per-session crop calibration check; not a final test result",
+    "session": "session_09",
+    "original_roi": [
+      0.25,
+      0,
+      1.0,
+      1.0
+    ],
+    "candidate_roi": [
+      0.35,
+      0,
+      1.0,
+      1.0
+    ],
+    "selection_basis": "visible C4-through-E5 region and whole hand; excludes unnecessary lower keys at left",
+    "original_accuracy": 0.16666666666666666,
+    "candidate_metrics": {
+      "accuracy": 0.3,
+      "macro_f1": 0.15250544662309368,
+      "confusion_matrix": [
+        [
+          0,
+          0,
+          0,
+          1,
+          3,
+          16
+        ],
+        [
+          0,
+          0,
+          0,
+          20,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          20,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          20,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          20
+        ],
+        [
+          0,
+          0,
+          0,
+          4,
+          0,
+          16
+        ]
+      ],
+      "images": 120,
+      "per_class": {
+        "C_major": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 20
+        },
+        "F_major": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 20
+        },
+        "G_major": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 20
+        },
+        "A_minor": {
+          "precision": 0.3076923076923077,
+          "recall": 1.0,
+          "f1": 0.47058823529411764,
+          "support": 20
+        },
+        "D_minor": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 20
+        },
+        "E_minor": {
+          "precision": 0.3076923076923077,
+          "recall": 0.8,
+          "f1": 0.4444444444444444,
+          "support": 20
+        }
+      }
+    },
+    "checkpoint": "main, original 5-degree augmentation",
+    "test_sessions_used": [],
+    "dataset_manifest_unchanged": true,
+    "candidate_whole_validation_metrics": {
+      "accuracy": 0.6638888888888889,
+      "macro_f1": 0.662305862650372,
+      "confusion_matrix": [
+        [
+          40,
+          0,
+          0,
+          1,
+          3,
+          16
+        ],
+        [
+          0,
+          25,
+          0,
+          20,
+          0,
+          15
+        ],
+        [
+          0,
+          4,
+          25,
+          29,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          0,
+          59,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          38,
+          22
+        ],
+        [
+          0,
+          4,
+          0,
+          4,
+          0,
+          52
+        ]
+      ],
+      "images": 360,
+      "per_class": {
+        "C_major": {
+          "precision": 1.0,
+          "recall": 0.6666666666666666,
+          "f1": 0.8,
+          "support": 60
+        },
+        "F_major": {
+          "precision": 0.7352941176470589,
+          "recall": 0.4166666666666667,
+          "f1": 0.5319148936170213,
+          "support": 60
+        },
+        "G_major": {
+          "precision": 1.0,
+          "recall": 0.4166666666666667,
+          "f1": 0.5882352941176471,
+          "support": 60
+        },
+        "A_minor": {
+          "precision": 0.5221238938053098,
+          "recall": 0.9833333333333333,
+          "f1": 0.6820809248554913,
+          "support": 60
+        },
+        "D_minor": {
+          "precision": 0.9047619047619048,
+          "recall": 0.6333333333333333,
+          "f1": 0.7450980392156863,
+          "support": 60
+        },
+        "E_minor": {
+          "precision": 0.49056603773584906,
+          "recall": 0.8666666666666667,
+          "f1": 0.6265060240963856,
+          "support": 60
+        }
+      }
+    },
+    "adopted": false,
+    "decision": "Exploratory crop calibration only. Original dataset/ROIs and reported main-model results remain unchanged; calibrate and document final preprocessing before final training."
+  },
+  "deskew_diagnostic": {
+    "purpose": "validation-only per-session crop calibration check; not a final test result",
+    "session": "session_09",
+    "original_roi": [
+      0.25,
+      0,
+      1.0,
+      1.0
+    ],
+    "candidate_roi": [
+      0.25,
+      0,
+      1.0,
+      1.0
+    ],
+    "selection_basis": "Keyboard tilt estimated from long edges in the visible ROI, independent of class predictions",
+    "deskew_degrees": -15.52,
+    "original_accuracy": 0.16666666666666666,
+    "candidate_metrics": {
+      "accuracy": 0.16666666666666666,
+      "macro_f1": 0.047961630695443645,
+      "confusion_matrix": [
+        [
+          0,
+          0,
+          1,
+          19,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          20,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          20,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          20,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          20,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          20,
+          0,
+          0
+        ]
+      ],
+      "images": 120,
+      "per_class": {
+        "C_major": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 20
+        },
+        "F_major": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 20
+        },
+        "G_major": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 20
+        },
+        "A_minor": {
+          "precision": 0.16806722689075632,
+          "recall": 1.0,
+          "f1": 0.28776978417266186,
+          "support": 20
+        },
+        "D_minor": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 20
+        },
+        "E_minor": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 20
+        }
+      }
+    },
+    "checkpoint": "main, original 5-degree augmentation",
+    "test_sessions_used": [],
+    "dataset_manifest_unchanged": true
+  }
+}

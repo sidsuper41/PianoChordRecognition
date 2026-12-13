@@ -1,0 +1,450 @@
+{
+  "purpose": "validation-only fine-tuning learning-rate check before final test",
+  "reason": "The no-augmentation run lost training accuracy when unfreezing the backbone at 0.001. Compare 0.001 with 0.0001 for both ResNet variants.",
+  "shared_candidate_values": [
+    0.001,
+    0.0001
+  ],
+  "selection_rule": "Choose the shared ResNet fine-tuning rate with higher mean validation macro F1 across augmented and nonaugmented variants. Use the same selected rate in both final variants.",
+  "fixed": [
+    "data and session split",
+    "seed",
+    "pretrained initialization",
+    "head learning rate and head epochs",
+    "fine-tuning epochs",
+    "momentum and weight decay",
+    "augmentation settings within each variant",
+    "BatchNorm policy"
+  ],
+  "test_performance_used": false,
+  "trials": {
+    "0.001": {
+      "mean_validation_macro_f1": 0.595202058943165,
+      "validation": {
+        "main": {
+          "accuracy": 0.7027777777777777,
+          "macro_f1": 0.7022576876422058,
+          "confusion_matrix": [
+            [
+              41,
+              1,
+              8,
+              0,
+              0,
+              10
+            ],
+            [
+              1,
+              35,
+              13,
+              6,
+              0,
+              5
+            ],
+            [
+              0,
+              0,
+              38,
+              20,
+              0,
+              2
+            ],
+            [
+              0,
+              0,
+              0,
+              60,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              1,
+              8,
+              36,
+              14
+            ],
+            [
+              15,
+              2,
+              0,
+              0,
+              0,
+              43
+            ]
+          ],
+          "images": 360,
+          "per_class": {
+            "C_major": {
+              "precision": 0.7068965517241379,
+              "recall": 0.6833333333333333,
+              "f1": 0.6949152542372882,
+              "support": 60
+            },
+            "F_major": {
+              "precision": 0.9210526315789473,
+              "recall": 0.5833333333333334,
+              "f1": 0.7142857142857143,
+              "support": 60
+            },
+            "G_major": {
+              "precision": 0.6333333333333333,
+              "recall": 0.6333333333333333,
+              "f1": 0.6333333333333333,
+              "support": 60
+            },
+            "A_minor": {
+              "precision": 0.6382978723404256,
+              "recall": 1.0,
+              "f1": 0.7792207792207793,
+              "support": 60
+            },
+            "D_minor": {
+              "precision": 1.0,
+              "recall": 0.6,
+              "f1": 0.7499999999999999,
+              "support": 60
+            },
+            "E_minor": {
+              "precision": 0.581081081081081,
+              "recall": 0.7166666666666667,
+              "f1": 0.6417910447761194,
+              "support": 60
+            }
+          },
+          "loss": 1.0941482113467322,
+          "threshold": {
+            "threshold": 0.8232203722000122,
+            "coverage": 0.6666666666666666,
+            "accuracy": 0.9,
+            "status": "validation_target_met",
+            "target_accuracy": 0.9,
+            "min_coverage": 0.5,
+            "note": "This is a validation operating point, not a guarantee or probability calibration."
+          },
+          "best_epoch": 12
+        },
+        "no_augmentation": {
+          "accuracy": 0.49722222222222223,
+          "macro_f1": 0.4881464302441243,
+          "confusion_matrix": [
+            [
+              40,
+              0,
+              0,
+              0,
+              20,
+              0
+            ],
+            [
+              0,
+              21,
+              0,
+              0,
+              0,
+              39
+            ],
+            [
+              0,
+              20,
+              20,
+              0,
+              0,
+              20
+            ],
+            [
+              0,
+              0,
+              24,
+              16,
+              2,
+              18
+            ],
+            [
+              20,
+              0,
+              0,
+              0,
+              40,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              18,
+              42
+            ]
+          ],
+          "images": 360,
+          "per_class": {
+            "C_major": {
+              "precision": 0.6666666666666666,
+              "recall": 0.6666666666666666,
+              "f1": 0.6666666666666666,
+              "support": 60
+            },
+            "F_major": {
+              "precision": 0.5121951219512195,
+              "recall": 0.35,
+              "f1": 0.4158415841584158,
+              "support": 60
+            },
+            "G_major": {
+              "precision": 0.45454545454545453,
+              "recall": 0.3333333333333333,
+              "f1": 0.3846153846153846,
+              "support": 60
+            },
+            "A_minor": {
+              "precision": 1.0,
+              "recall": 0.26666666666666666,
+              "f1": 0.4210526315789474,
+              "support": 60
+            },
+            "D_minor": {
+              "precision": 0.5,
+              "recall": 0.6666666666666666,
+              "f1": 0.5714285714285715,
+              "support": 60
+            },
+            "E_minor": {
+              "precision": 0.35294117647058826,
+              "recall": 0.7,
+              "f1": 0.4692737430167598,
+              "support": 60
+            }
+          },
+          "loss": 1.3119530810250177,
+          "threshold": {
+            "threshold": 1.000001,
+            "coverage": 0.0,
+            "accuracy": null,
+            "status": "validation_target_not_met",
+            "target_accuracy": 0.9,
+            "min_coverage": 0.5,
+            "note": "This is a validation operating point, not a guarantee or probability calibration."
+          },
+          "best_epoch": 15
+        }
+      }
+    },
+    "0.0001": {
+      "mean_validation_macro_f1": 0.4463472121869624,
+      "validation": {
+        "main": {
+          "accuracy": 0.49722222222222223,
+          "macro_f1": 0.48135884392500633,
+          "confusion_matrix": [
+            [
+              52,
+              0,
+              0,
+              0,
+              1,
+              7
+            ],
+            [
+              22,
+              6,
+              0,
+              20,
+              0,
+              12
+            ],
+            [
+              14,
+              4,
+              30,
+              10,
+              0,
+              2
+            ],
+            [
+              10,
+              9,
+              0,
+              41,
+              0,
+              0
+            ],
+            [
+              29,
+              0,
+              0,
+              0,
+              26,
+              5
+            ],
+            [
+              20,
+              0,
+              0,
+              0,
+              16,
+              24
+            ]
+          ],
+          "images": 360,
+          "per_class": {
+            "C_major": {
+              "precision": 0.35374149659863946,
+              "recall": 0.8666666666666667,
+              "f1": 0.5024154589371982,
+              "support": 60
+            },
+            "F_major": {
+              "precision": 0.3157894736842105,
+              "recall": 0.1,
+              "f1": 0.15189873417721522,
+              "support": 60
+            },
+            "G_major": {
+              "precision": 1.0,
+              "recall": 0.5,
+              "f1": 0.6666666666666666,
+              "support": 60
+            },
+            "A_minor": {
+              "precision": 0.5774647887323944,
+              "recall": 0.6833333333333333,
+              "f1": 0.6259541984732825,
+              "support": 60
+            },
+            "D_minor": {
+              "precision": 0.6046511627906976,
+              "recall": 0.43333333333333335,
+              "f1": 0.5048543689320388,
+              "support": 60
+            },
+            "E_minor": {
+              "precision": 0.48,
+              "recall": 0.4,
+              "f1": 0.4363636363636364,
+              "support": 60
+            }
+          },
+          "loss": 1.3464436213175455,
+          "threshold": {
+            "threshold": 1.000001,
+            "coverage": 0.0,
+            "accuracy": null,
+            "status": "validation_target_not_met",
+            "target_accuracy": 0.9,
+            "min_coverage": 0.5,
+            "note": "This is a validation operating point, not a guarantee or probability calibration."
+          },
+          "best_epoch": 11
+        },
+        "no_augmentation": {
+          "accuracy": 0.4388888888888889,
+          "macro_f1": 0.4113355804489185,
+          "confusion_matrix": [
+            [
+              40,
+              3,
+              0,
+              0,
+              0,
+              17
+            ],
+            [
+              20,
+              0,
+              11,
+              8,
+              0,
+              21
+            ],
+            [
+              4,
+              8,
+              28,
+              3,
+              6,
+              11
+            ],
+            [
+              14,
+              7,
+              3,
+              30,
+              3,
+              3
+            ],
+            [
+              13,
+              0,
+              0,
+              0,
+              17,
+              30
+            ],
+            [
+              6,
+              0,
+              0,
+              0,
+              11,
+              43
+            ]
+          ],
+          "images": 360,
+          "per_class": {
+            "C_major": {
+              "precision": 0.41237113402061853,
+              "recall": 0.6666666666666666,
+              "f1": 0.5095541401273885,
+              "support": 60
+            },
+            "F_major": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 60
+            },
+            "G_major": {
+              "precision": 0.6666666666666666,
+              "recall": 0.4666666666666667,
+              "f1": 0.5490196078431373,
+              "support": 60
+            },
+            "A_minor": {
+              "precision": 0.7317073170731707,
+              "recall": 0.5,
+              "f1": 0.594059405940594,
+              "support": 60
+            },
+            "D_minor": {
+              "precision": 0.4594594594594595,
+              "recall": 0.2833333333333333,
+              "f1": 0.35051546391752575,
+              "support": 60
+            },
+            "E_minor": {
+              "precision": 0.344,
+              "recall": 0.7166666666666667,
+              "f1": 0.46486486486486484,
+              "support": 60
+            }
+          },
+          "loss": 1.5487306356430053,
+          "threshold": {
+            "threshold": 1.000001,
+            "coverage": 0.0,
+            "accuracy": null,
+            "status": "validation_target_not_met",
+            "target_accuracy": 0.9,
+            "min_coverage": 0.5,
+            "note": "This is a validation operating point, not a guarantee or probability calibration."
+          },
+          "best_epoch": 6
+        }
+      }
+    }
+  },
+  "selected_finetune_learning_rate": 0.001,
+  "selection_completed_utc": "2026-12-02T19:03:59.556808+00:00"
+}
